@@ -11,6 +11,10 @@
 ![Tests](https://img.shields.io/badge/tests-29%20passed-27C281?style=flat-square)
 ![APK](https://img.shields.io/badge/APK-18.5%20MB-27C281?style=flat-square&logo=android&logoColor=white)
 
+<a href="https://github.com/oyatillosadullayev55-u/fodball-apk/releases/latest/download/FootballLegends.apk">
+  <img src="https://img.shields.io/badge/%E2%AC%87%20%20APK%20YUKLAB%20OLISH-F5C518?style=for-the-badge&logo=android&logoColor=0B1530&labelColor=F5C518" alt="APK yuklab olish" height="46">
+</a>
+
 [📱 APK](#-android-apk) ·
 [Skrinshotlar](#-skrinshotlar) ·
 [Imkoniyatlar](#-imkoniyatlar) ·
@@ -35,6 +39,9 @@
 | **Talab** | Android 7.0+ (API 24), 64-bit (ARM64) telefon |
 | **Ekran** | yotiq (landscape) |
 | **Internet** | kerak emas — progress telefonda saqlanadi |
+
+**[⬇ FootballLegends.apk ni yuklab olish](https://github.com/oyatillosadullayev55-u/fodball-apk/releases/latest/download/FootballLegends.apk)** ·
+[barcha versiyalar](https://github.com/oyatillosadullayev55-u/fodball-apk/releases)
 
 **O'rnatish:** APK faylni telefonga ko'chiring → oching → *"Noma'lum manbalardan o'rnatish"* ga ruxsat bering → **Install**.
 
