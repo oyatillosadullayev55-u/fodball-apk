@@ -256,6 +256,7 @@ namespace FootballLegends.EditorTools
         /// <summary>Telefon uchun APK: yotiq ekran, ARM64 (IL2CPP), Android 7.0+.</summary>
         private static void BuildAndroid(string path)
         {
+            ConfigureAndroidTools();
             PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android, "com.oyatillo.footballlegends");
             PlayerSettings.bundleVersion = "1.0.0";
             PlayerSettings.Android.bundleVersionCode = 1;
@@ -268,10 +269,45 @@ namespace FootballLegends.EditorTools
             PlayerSettings.allowedAutorotateToLandscapeLeft = true;
             PlayerSettings.allowedAutorotateToLandscapeRight = true;
             EditorUserBuildSettings.buildAppBundle = false;
-            Build(path, BuildTarget.Android);
+
+            // Hajmni kichraytirish: ishlatilmagan kod va engine modullari olib tashlanadi,
+            // faqat ARM64, assetlar LZ4HC bilan siqiladi.
+            PlayerSettings.SetManagedStrippingLevel(UnityEditor.Build.NamedBuildTarget.Android, ManagedStrippingLevel.High);
+            PlayerSettings.stripEngineCode = true;
+            PlayerSettings.SetIl2CppCodeGeneration(UnityEditor.Build.NamedBuildTarget.Android, UnityEditor.Build.Il2CppCodeGeneration.OptimizeSize);
+            PlayerSettings.Android.minifyRelease = true;
+            EditorUserBuildSettings.androidBuildSubtarget = MobileTextureSubtarget.ASTC;
+            Build(path, BuildTarget.Android, BuildOptions.CompressWithLz4HC);
         }
 
-        private static void Build(string path, BuildTarget target)
+        /// <summary>
+        /// Unity'ga o'rnatilmagan SDK/NDK/JDK o'rniga foydalanuvchi papkasidagi
+        /// <c>%LOCALAPPDATA%/Unity/AndroidToolchain</c> ni ulaydi (Unity'ning rasmiy versiyalari).
+        /// Android moduli bo'lmasa, reflection tufayli kompilyatsiya buzilmaydi.
+        /// </summary>
+        private static void ConfigureAndroidTools()
+        {
+            var root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Unity", "AndroidToolchain");
+            if (!Directory.Exists(root)) return;
+            var type = Type.GetType("UnityEditor.Android.AndroidExternalToolsSettings, UnityEditor.Android.Extensions");
+            if (type == null)
+            {
+                Log("Android module not installed");
+                return;
+            }
+            void Set(string property, string value)
+            {
+                var p = type.GetProperty(property, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
+                if (p == null) { Log($"no property {property}"); return; }
+                p.SetValue(null, value);
+                Log($"{property} = {value}");
+            }
+            Set("sdkRootPath", Path.Combine(root, "SDK"));
+            Set("ndkRootPath", Path.Combine(root, "NDK"));
+            Set("jdkRootPath", Path.Combine(root, "OpenJDK"));
+        }
+
+        private static void Build(string path, BuildTarget target, BuildOptions options = BuildOptions.None)
         {
             EnsureMainScene();
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
@@ -279,7 +315,7 @@ namespace FootballLegends.EditorTools
                 scenes = new[] { MainScene },
                 locationPathName = path,
                 target = target,
-                options = BuildOptions.None,
+                options = options,
             });
             var s = report.summary;
             Log($"BUILD {s.result}: errors={s.totalErrors} warnings={s.totalWarnings} size={s.totalSize / 1048576}MB time={s.totalTime.TotalSeconds:0}s -> {path}");
