@@ -28,3 +28,6 @@ Tools/**/obj/
 *.apk
 *.slnx
 .vscode/
+
+# Android build keshi
+.utmp/
