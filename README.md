@@ -9,7 +9,9 @@
 ![UI Toolkit](https://img.shields.io/badge/UI-Toolkit-2F80ED?style=flat-square)
 ![Platform](https://img.shields.io/badge/Android%20%7C%20Windows-F5C518?style=flat-square&labelColor=0B1530)
 ![Tests](https://img.shields.io/badge/tests-29%20passed-27C281?style=flat-square)
+![APK](https://img.shields.io/badge/APK-18.5%20MB-27C281?style=flat-square&logo=android&logoColor=white)
 
+[📱 APK](#-android-apk) ·
 [Skrinshotlar](#-skrinshotlar) ·
 [Imkoniyatlar](#-imkoniyatlar) ·
 [Boshqaruv](#-boshqaruv) ·
@@ -24,6 +26,42 @@
 
 > **Hech qanday tashqi asset yo'q.** Stadion, futbolchilar, to'p, maysa va ovozlar to'liq koddan
 > quriladi. Sahnaga hech narsa qo'yish shart emas — **Play** bosilganda o'yin o'zi ishga tushadi.
+
+## 📱 Android APK
+
+| | |
+| :--- | :--- |
+| **Hajmi** | 18,5 MB |
+| **Talab** | Android 7.0+ (API 24), 64-bit (ARM64) telefon |
+| **Ekran** | yotiq (landscape) |
+| **Internet** | kerak emas — progress telefonda saqlanadi |
+
+**O'rnatish:** APK faylni telefonga ko'chiring → oching → *"Noma'lum manbalardan o'rnatish"* ga ruxsat bering → **Install**.
+
+APK'ni o'zingiz yig'ish: Unity'da **Tools → Football Legends → Build Android APK** → `Builds/Android/FootballLegends.apk`.
+
+<details>
+<summary><b>APK nega kichik?</b></summary>
+
+<br>
+
+| Qism | Hajmi |
+| :--- | ---: |
+| Unity dvigateli (`libunity.so`) | ~18 MB* |
+| O'yin kodi (IL2CPP, `libil2cpp.so`) | ~15 MB* |
+| O'yin ma'lumotlari (rasmlar, UI, sahna) | ~2,5 MB |
+
+<sub>* siqilmagan hajm; APK ichida siqilib, jami 18,5 MB bo'ladi.</sub>
+
+- Grafika (stadion, maysa, to'p, futbolchilar) va ovozlar **fayl emas** — o'yin ochilganda koddan yasaladi.
+- Ishlatilmagan kod va Unity modullari olib tashlanadi (*Managed Stripping: High*, *Strip Engine Code*).
+- IL2CPP hajm uchun optimallashtirilgan, faqat ARM64, assetlar LZ4HC bilan siqilgan.
+
+</details>
+
+> [!NOTE]
+> APK Unity'ning debug kaliti bilan imzolangan — telefonga to'g'ridan-to'g'ri o'rnatish uchun.
+> Google Play'ga yuklash uchun o'z kalitingiz bilan **App Bundle (.aab)** yig'ish kerak.
 
 ## 📸 Skrinshotlar
 
@@ -121,7 +159,7 @@ Penaltida: nishonni sichqoncha yoki barmoq bilan oling, bosib turing (kuch), qo'
 
 ## 🚀 Ishga tushirish
 
-1. **Unity Hub** orqali **Unity 6.6** (`6000.6.x`) o'rnating. APK uchun **Android Build Support** modulini ham qo'shing.
+1. **Unity Hub** orqali **Unity 6.6** (`6000.6.x`) o'rnating. APK uchun **Android Build Support** modulini (OpenJDK, SDK & NDK bilan) ham qo'shing.
 2. Unity Hub → **Add → Add project from disk** → shu papka.
 3. **Play** bosing.
 
