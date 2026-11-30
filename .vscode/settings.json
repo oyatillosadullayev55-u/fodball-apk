@@ -1,7 +1,0 @@
-{
-  "editor.formatOnSave": true,
-  "editor.tabSize": 2,
-  "files.eol": "\n",
-  "js/ts.tsdk.path": "node_modules/typescript",
-  "search.exclude": { "dist": true, "node_modules": true }
-}

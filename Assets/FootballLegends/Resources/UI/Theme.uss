@@ -1,0 +1,518 @@
+/*
+ * Football Legends — Figma "Game UI" dizayn tizimi (1920×1080 kadrlar).
+ * Tokenlar: fon #050B1A, panel #0B1530, karta #102042, chegara #1C2E55,
+ * oltin #F5C518 (asosiy CTA), ko'k #2F80ED, yashil #27C281, qizil #FF4D5E.
+ */
+
+:root {
+    --bg: #050B1A;
+    --panel: #0B1530;
+    --card: #102042;
+    --card-hi: #16305E;
+    --line: #1C2E55;
+    --gold: #F5C518;
+    --blue: #2F80ED;
+    --green: #27C281;
+    --red: #FF4D5E;
+    --text: #F5F8FF;
+    --muted: #8A9BC2;
+}
+
+.app {
+    flex-grow: 1;
+    color: var(--text);
+    font-size: 16px;
+}
+
+/* ---------- Ekran tuzilishi ---------- */
+
+.screen {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    background-color: var(--bg);
+    padding: 24px 32px;
+}
+.screen--transparent { background-color: rgba(0, 0, 0, 0); padding: 0; }
+
+.row { flex-direction: row; align-items: center; }
+.col { flex-direction: column; }
+.grow { flex-grow: 1; flex-shrink: 1; }
+.spacer { flex-grow: 1; }
+
+.frame {
+    background-color: var(--panel);
+    border-width: 1px;
+    border-color: var(--line);
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.card {
+    background-color: var(--card);
+    border-width: 1px;
+    border-color: var(--line);
+    border-radius: 12px;
+    padding: 18px;
+}
+.card--hi { background-color: var(--card-hi); border-color: #2A4A86; }
+.card--green { background-color: #0F3A2C; border-color: #1E6B4E; }
+.card--pitch { background-color: #155A33; border-color: #27824E; }
+
+.gap-r { margin-right: 16px; }
+.gap-b { margin-bottom: 16px; }
+.gap-r-s { margin-right: 8px; }
+.gap-b-s { margin-bottom: 8px; }
+
+/* ---------- Tipografiya ---------- */
+
+.h-hero { font-size: 72px; -unity-font-style: bold; letter-spacing: -1px; }
+.h1 { font-size: 40px; -unity-font-style: bold; }
+.h2 { font-size: 26px; -unity-font-style: bold; }
+.h3 { font-size: 20px; -unity-font-style: bold; }
+.title { font-size: 15px; -unity-font-style: bold; letter-spacing: 1px; }
+.label { font-size: 12px; -unity-font-style: bold; letter-spacing: 1.5px; color: var(--muted); }
+.body { font-size: 15px; color: #C3CEE8; white-space: normal; }
+.small { font-size: 12px; color: var(--muted); }
+.big-stat { font-size: 34px; -unity-font-style: bold; }
+.gold { color: var(--gold); }
+.blue { color: var(--blue); }
+.green { color: var(--green); }
+.red { color: var(--red); }
+.muted { color: var(--muted); }
+.center { -unity-text-align: middle-center; }
+.ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* ---------- Tugmalar ---------- */
+
+.btn {
+    height: 44px;
+    padding: 0 22px;
+    margin: 0;
+    border-width: 0;
+    border-radius: 10px;
+    background-color: var(--gold);
+    color: #121212;
+    font-size: 14px;
+    -unity-font-style: bold;
+    letter-spacing: 1px;
+    -unity-text-align: middle-center;
+    transition-property: scale, background-color;
+    transition-duration: 0.12s;
+}
+.btn:hover { scale: 1.03 1.03; background-color: #FFD84A; }
+.btn:active { scale: 0.97 0.97; }
+.btn:disabled { opacity: 0.4; }
+.btn--blue { background-color: var(--blue); color: #FFFFFF; }
+.btn--blue:hover { background-color: #4B94F5; }
+.btn--green { background-color: var(--green); color: #06261A; }
+.btn--green:hover { background-color: #3ADB97; }
+.btn--ghost { background-color: var(--card); color: var(--text); border-width: 1px; border-color: var(--line); }
+.btn--ghost:hover { background-color: var(--card-hi); }
+.btn--danger { background-color: rgba(255, 77, 94, 0.15); color: #FF9AA5; border-width: 1px; border-color: var(--red); }
+.btn--small { height: 34px; font-size: 12px; padding: 0 14px; border-radius: 8px; }
+.btn--wide { flex-grow: 1; }
+
+/* ---------- Yuqori panel ---------- */
+
+.topbar {
+    height: 76px;
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.logo { margin-right: 24px; }
+.logo__top { font-size: 22px; -unity-font-style: bold; letter-spacing: 1px; }
+.logo__bottom { font-size: 22px; -unity-font-style: bold; letter-spacing: 1px; color: var(--gold); margin-top: -6px; }
+.crown { width: 18px; height: 12px; background-color: var(--gold); border-radius: 2px; margin-right: 8px; }
+
+.chip {
+    height: 56px;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 18px;
+    margin-left: 12px;
+    background-color: var(--panel);
+    border-width: 1px;
+    border-color: var(--line);
+    border-radius: 12px;
+}
+.chip--icon { width: 56px; padding: 0; justify-content: center; }
+.avatar {
+    width: 38px; height: 38px;
+    border-radius: 19px;
+    background-color: #1E3A72;
+    border-width: 2px;
+    border-color: var(--gold);
+    margin-right: 12px;
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+    font-size: 14px;
+}
+.level { width: 300px; }
+
+.bar { height: 6px; border-radius: 3px; background-color: #1A2A4E; overflow: hidden; }
+.bar__fill { height: 100%; border-radius: 3px; background-color: var(--blue); }
+.bar__fill--gold { background-color: var(--gold); }
+.bar__fill--green { background-color: var(--green); }
+.bar__fill--red { background-color: var(--red); }
+
+.coin { width: 16px; height: 16px; border-radius: 8px; background-color: var(--gold); border-width: 2px; border-color: #FFE68A; margin-right: 8px; }
+.gem { width: 12px; height: 12px; rotate: 45deg; background-color: #4FA3FF; margin: 0 10px 0 4px; }
+.diamond { width: 12px; height: 12px; rotate: 45deg; border-width: 2px; border-color: var(--gold); margin-right: 14px; }
+.dot { width: 14px; height: 14px; border-radius: 7px; background-color: var(--green); margin-right: 10px; }
+.badge {
+    padding: 3px 8px;
+    border-radius: 6px;
+    background-color: rgba(245, 197, 24, 0.15);
+    color: var(--gold);
+    font-size: 11px;
+    -unity-font-style: bold;
+    letter-spacing: 1px;
+}
+.badge--blue { background-color: rgba(47, 128, 237, 0.18); color: #7DB3FF; }
+.badge--green { background-color: rgba(39, 194, 129, 0.18); color: #5FE3AA; }
+.badge--red { background-color: rgba(255, 77, 94, 0.18); color: #FF8A96; }
+
+/* Sahifa sarlavhasi: "‹  TITLE  SUBTITLE  ● coins  ◆ gems  NAME" */
+.page-header {
+    height: 64px;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 20px;
+    margin-bottom: 18px;
+    background-color: var(--panel);
+    border-width: 1px;
+    border-color: var(--line);
+    border-radius: 12px;
+}
+.back {
+    width: 40px; height: 40px;
+    margin: 0 14px 0 0;
+    padding: 0;
+    border-width: 0;
+    border-radius: 10px;
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--text);
+    font-size: 26px;
+    -unity-font-style: bold;
+}
+.back:hover { background-color: var(--card); }
+
+/* ---------- Bosh menyu ---------- */
+
+.menu-item {
+    height: 68px;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 18px;
+    margin: 0 0 10px 0;
+    border-width: 1px;
+    border-color: var(--line);
+    border-radius: 12px;
+    background-color: var(--card);
+    transition-property: translate, background-color, border-color;
+    transition-duration: 0.12s;
+}
+.menu-item:hover { translate: 6px 0; background-color: var(--card-hi); border-color: var(--gold); }
+.menu-item__title { font-size: 16px; -unity-font-style: bold; }
+.menu-item__sub { font-size: 12px; color: var(--muted); }
+
+.hero {
+    border-radius: 16px;
+    overflow: hidden;
+    border-width: 1px;
+    border-color: #26407C;
+    -unity-background-scale-mode: scale-and-crop;
+    justify-content: flex-end;
+}
+.hero__shade { position: absolute; left: 0; top: 0; bottom: 0; width: 62%; background-color: rgba(5, 11, 26, 0.72); }
+.hero__content { padding: 36px; width: 60%; }
+.stat-box {
+    width: 140px;
+    padding: 12px 16px;
+    margin-right: 12px;
+    background-color: rgba(11, 21, 48, 0.9);
+    border-width: 1px;
+    border-color: var(--line);
+    border-radius: 10px;
+}
+
+.table-row {
+    height: 40px;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 12px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    background-color: var(--card);
+}
+.table-row--user { background-color: #1D3E7A; }
+.table-row--head { background-color: rgba(0, 0, 0, 0); height: 26px; }
+
+/* ---------- Kartalar ---------- */
+
+.tile {
+    flex-grow: 1;
+    flex-basis: 0;
+    padding: 18px;
+    margin-right: 14px;
+    border-radius: 12px;
+    border-width: 1px;
+    border-color: var(--line);
+    background-color: var(--card);
+    transition-property: border-color, translate;
+    transition-duration: 0.12s;
+}
+.tile:hover { border-color: var(--gold); translate: 0 -3px; }
+.tile--last { margin-right: 0; }
+
+.player-card {
+    width: 160px;
+    padding: 14px;
+    margin: 0 12px 12px 0;
+    align-items: center;
+    border-radius: 12px;
+    border-width: 1px;
+    border-color: var(--line);
+    background-color: var(--card);
+}
+.player-card--selected { border-color: var(--gold); border-width: 2px; background-color: var(--card-hi); }
+.player-card__rating { position: absolute; left: 12px; top: 8px; font-size: 22px; -unity-font-style: bold; color: var(--gold); }
+.player-card__avatar {
+    width: 56px; height: 56px;
+    margin-top: 12px;
+    border-radius: 28px;
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.5);
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+}
+
+.wrap { flex-direction: row; flex-wrap: wrap; }
+
+/* ---------- Maydon (tarkib / taktika) ---------- */
+
+.pitch {
+    flex-grow: 1;
+    border-radius: 12px;
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.25);
+    background-color: #155A33;
+    overflow: hidden;
+}
+.pitch__stripe { position: absolute; left: 0; right: 0; background-color: rgba(255, 255, 255, 0.04); }
+.pitch__line { position: absolute; background-color: rgba(255, 255, 255, 0.35); }
+.pitch__circle { position: absolute; border-width: 2px; border-color: rgba(255, 255, 255, 0.35); border-radius: 60px; width: 120px; height: 120px; }
+.chip-player {
+    position: absolute;
+    width: 116px;
+    margin-left: -58px;
+    margin-top: -34px;
+    align-items: center;
+    padding: 4px;
+    border-radius: 10px;
+    border-width: 2px;
+    border-color: rgba(0, 0, 0, 0);
+}
+.chip-player:hover { background-color: rgba(5, 11, 26, 0.4); }
+.chip-player--selected { border-color: var(--gold); background-color: rgba(5, 11, 26, 0.65); }
+.chip-player__avatar {
+    width: 44px; height: 44px;
+    border-radius: 22px;
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.6);
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+    font-size: 13px;
+}
+.chip-player__rating {
+    position: absolute; top: 0; right: 18px;
+    padding: 1px 5px;
+    border-radius: 5px;
+    background-color: var(--gold);
+    color: #121212;
+    font-size: 11px;
+    -unity-font-style: bold;
+}
+.chip-player__role { font-size: 11px; color: var(--gold); -unity-font-style: bold; }
+.chip-player__name { font-size: 12px; -unity-font-style: bold; }
+
+.segmented { flex-direction: row; padding: 4px; background-color: var(--bg); border-radius: 10px; }
+.segmented__item {
+    flex-grow: 1;
+    height: 38px;
+    margin: 0;
+    border-width: 0;
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--muted);
+    font-size: 13px;
+    -unity-font-style: bold;
+}
+.segmented__item--on { background-color: var(--card-hi); color: var(--text); }
+
+.list-item {
+    height: 46px;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 14px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    border-width: 1px;
+    border-color: var(--line);
+    background-color: var(--card);
+}
+.list-item--on { background-color: #1D3E7A; border-color: #3A64B5; }
+
+.toggle-row { flex-direction: row; align-items: center; height: 46px; padding: 0 14px; margin-bottom: 8px; border-radius: 8px; background-color: var(--card); }
+
+/* ---------- Modal va toast ---------- */
+
+.overlay {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    background-color: rgba(2, 5, 12, 0.82);
+    align-items: center;
+    justify-content: center;
+}
+.modal {
+    width: 760px;
+    padding: 32px;
+    align-items: center;
+    background-color: var(--panel);
+    border-width: 1px;
+    border-color: #26407C;
+    border-radius: 18px;
+}
+.toast-host { position: absolute; left: 0; right: 0; bottom: 40px; align-items: center; }
+.toast {
+    padding: 12px 24px;
+    margin-top: 8px;
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: var(--gold);
+    background-color: var(--card-hi);
+    -unity-font-style: bold;
+}
+
+/* ---------- Match HUD ---------- */
+
+.hud { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.scoreboard {
+    position: absolute;
+    top: 18px;
+    align-self: center;
+    flex-direction: row;
+    align-items: center;
+    height: 58px;
+    padding: 0 8px 0 18px;
+    background-color: rgba(5, 11, 26, 0.88);
+    border-width: 1px;
+    border-color: #26407C;
+    border-radius: 12px;
+}
+.scoreboard__team { font-size: 20px; -unity-font-style: bold; width: 64px; -unity-text-align: middle-center; }
+.scoreboard__score {
+    font-size: 26px;
+    -unity-font-style: bold;
+    width: 96px;
+    -unity-text-align: middle-center;
+    background-color: var(--card-hi);
+    border-radius: 8px;
+    margin: 0 8px;
+    height: 42px;
+}
+.scoreboard__clock {
+    font-size: 18px;
+    -unity-font-style: bold;
+    color: #121212;
+    background-color: var(--gold);
+    border-radius: 8px;
+    height: 42px;
+    width: 86px;
+    margin-left: 12px;
+    -unity-text-align: middle-center;
+}
+.crest { width: 30px; height: 30px; border-radius: 15px; border-width: 3px; }
+.possession { position: absolute; top: 84px; align-self: center; width: 360px; height: 6px; border-radius: 3px; background-color: var(--red); overflow: hidden; }
+.possession__home { height: 100%; background-color: #FFFFFF; }
+.possession-label { position: absolute; top: 94px; align-self: center; font-size: 12px; color: var(--muted); }
+.feed { position: absolute; left: 24px; top: 120px; }
+.feed__item {
+    padding: 8px 14px;
+    margin-bottom: 6px;
+    border-left-width: 4px;
+    border-color: var(--muted);
+    border-radius: 6px;
+    background-color: rgba(5, 11, 26, 0.8);
+    font-size: 14px;
+    -unity-font-style: bold;
+}
+.feed__item--home { border-color: var(--gold); }
+.feed__item--away { border-color: var(--red); }
+.banner { position: absolute; left: 0; right: 0; top: 22%; align-items: center; }
+.banner__title { font-size: 96px; -unity-font-style: bold; color: var(--text); letter-spacing: 4px; }
+.banner__title--goal { font-size: 150px; color: var(--gold); }
+.banner__title--away { color: var(--red); }
+.banner__sub { font-size: 22px; -unity-font-style: bold; }
+.minimap {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    width: 240px;
+    height: 156px;
+    background-color: rgba(5, 11, 26, 0.78);
+    border-width: 1px;
+    border-color: #26407C;
+    border-radius: 10px;
+}
+.stamina { position: absolute; left: 24px; bottom: 12px; width: 240px; height: 6px; border-radius: 3px; background-color: rgba(5, 11, 26, 0.8); overflow: hidden; }
+.name-tag {
+    position: absolute;
+    padding: 3px 10px;
+    margin-left: -60px;
+    width: 120px;
+    border-radius: 6px;
+    background-color: rgba(5, 11, 26, 0.85);
+    border-bottom-width: 3px;
+    border-color: var(--gold);
+    font-size: 14px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+.hint { position: absolute; bottom: 14px; left: 300px; right: 300px; -unity-text-align: middle-center; font-size: 13px; color: rgba(255, 255, 255, 0.75); }
+.pause-btn { position: absolute; right: 24px; top: 18px; width: 58px; height: 58px; }
+.power { position: absolute; bottom: 70px; align-self: center; width: 420px; height: 12px; border-radius: 6px; background-color: rgba(5, 11, 26, 0.85); overflow: hidden; }
+.power__fill { height: 100%; background-color: var(--gold); }
+
+/* Sensor boshqaruvi */
+.joystick-zone { position: absolute; left: 0; bottom: 0; width: 45%; height: 65%; }
+.joystick { position: absolute; width: 180px; height: 180px; margin-left: -90px; margin-top: -90px; border-radius: 90px; border-width: 3px; border-color: rgba(255, 255, 255, 0.35); background-color: rgba(255, 255, 255, 0.06); }
+.joystick__knob { position: absolute; left: 50px; top: 50px; width: 80px; height: 80px; border-radius: 40px; background-color: rgba(255, 255, 255, 0.55); }
+.pads { position: absolute; right: 28px; bottom: 28px; width: 420px; height: 330px; }
+.pad {
+    position: absolute;
+    width: 104px; height: 104px;
+    border-radius: 52px;
+    border-width: 3px;
+    border-color: rgba(255, 255, 255, 0.4);
+    background-color: rgba(5, 11, 26, 0.7);
+    color: var(--text);
+    font-size: 15px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+.pad--primary { right: 0; bottom: 60px; width: 140px; height: 140px; border-radius: 70px; border-color: var(--gold); }
+.pad--secondary { right: 150px; bottom: 0; border-color: var(--blue); }
+.pad--lob { right: 160px; bottom: 118px; }
+.pad--skill { right: 30px; bottom: 214px; width: 92px; height: 92px; border-radius: 46px; }
+.pad--sprint { right: 280px; bottom: 50px; border-color: var(--green); }
+.pad--down { background-color: rgba(245, 197, 24, 0.35); }
+
+.penalty-score { position: absolute; top: 18px; align-self: center; flex-direction: row; padding: 10px 28px; background-color: rgba(5, 11, 26, 0.88); border-radius: 12px; border-width: 1px; border-color: #26407C; }
+.penalty-score__cell { align-items: center; margin: 0 18px; }
+.shots { position: absolute; top: 108px; align-self: center; flex-direction: row; }
+.shots__dot { width: 16px; height: 16px; border-radius: 8px; margin: 0 4px; background-color: rgba(255, 255, 255, 0.25); }
+.shots__dot--goal { background-color: var(--green); }
+.shots__dot--saved { background-color: var(--gold); }
+.shots__dot--miss { background-color: var(--red); }

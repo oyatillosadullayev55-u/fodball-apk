@@ -1,95 +1,181 @@
-# ⚽ Fodball 3D — veb versiya
+<div align="center">
 
-Flutter'dagi Fodball o'yinining brauzer uchun qayta yozilgan varianti: **TypeScript + Three.js + Vite**.
+# ⚽ Football Legends
 
-## Ishga tushirish
+**Unity 6 da yozilgan 3D futbol o'yini — Figma dizayni asosida**
 
-Node.js 22+ kerak.
+![Unity](https://img.shields.io/badge/Unity-6.6-000000?style=flat-square&logo=unity&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-9.0-512BD4?style=flat-square&logo=csharp&logoColor=white)
+![UI Toolkit](https://img.shields.io/badge/UI-Toolkit-2F80ED?style=flat-square)
+![Platform](https://img.shields.io/badge/Android%20%7C%20Windows-F5C518?style=flat-square&labelColor=0B1530)
+![Tests](https://img.shields.io/badge/tests-29%20passed-27C281?style=flat-square)
+
+[Skrinshotlar](#-skrinshotlar) ·
+[Imkoniyatlar](#-imkoniyatlar) ·
+[Boshqaruv](#-boshqaruv) ·
+[Ishga tushirish](#-ishga-tushirish) ·
+[Arxitektura](#-arxitektura)
+
+<br>
+
+<img src="docs/screenshots/02-match.jpg" alt="11 ga 11 match" width="100%">
+
+</div>
+
+> **Hech qanday tashqi asset yo'q.** Stadion, futbolchilar, to'p, maysa va ovozlar to'liq koddan
+> quriladi. Sahnaga hech narsa qo'yish shart emas — **Play** bosilganda o'yin o'zi ishga tushadi.
+
+## 📸 Skrinshotlar
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/01-home.jpg" alt="Bosh menyu"></td>
+    <td width="50%"><img src="docs/screenshots/03-penalty.jpg" alt="Penalti"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Bosh menyu</b><br><sub>Figma 01 — Home Dashboard</sub></td>
+    <td align="center"><b>Penalti</b><br><sub>sakrovchi darvozabon, kuch va aniqlik</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/06-tactics.jpg" alt="Taktika"></td>
+    <td><img src="docs/screenshots/04-store.jpg" alt="Do'kon"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Tactics Board</b><br><sub>sxema, mentalitet, presetlar</sub></td>
+    <td align="center"><b>Store</b><br><sub>paketlar va kunlik bonus</sub></td>
+  </tr>
+</table>
+
+<sub>Skrinshotlar tayyor Windows build'idan avtomatik olingan (`-fl-smoketest`).</sub>
+
+## ✨ Imkoniyatlar
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### ⚽ Match
+- 22 o'yinchi, jamoa AI'si va 4 ta sxema
+- Ikki taym, aut, burchak, darvozadan zarba
+- Faul, jarima to'pi va penalti
+- Zaryadlanadigan zarba, pas, uzun pas, skill
+- Gol takrori kamerasi va tribuna bayrami
+- Minimap, sharh lentasi, to'liq statistika
+
+</td>
+<td width="50%" valign="top">
+
+### 🏟️ Klub
+- Tarkib almashtirish va *Auto lineup*
+- Futbolchilarni kuchaytirish va mashg'ulot
+- Paketlar va transfer bozori
+- Yutuqlar, karyera, XP va darajalar
+- UCL finali va chempionlik ekrani
+- Progress qurilmada saqlanadi
+
+</td>
+</tr>
+</table>
+
+## 🎨 Figma → Unity
+
+Dizayn: **[Football Legends — Game UI](https://www.figma.com/design/1XljObIX43IYoCNyajn8CF/Football-Legends-%E2%80%94-Game-UI)**
+
+| Figma kadri | Unity | Fayl |
+| :--- | :--- | :--- |
+| 01 — Home Dashboard | Bosh menyu | `UI/HomeScreen.cs` |
+| 02 / 05 — My Team, Squad Builder | Tarkib va kuchaytirish | `UI/ClubScreens.cs` |
+| 03 — Tournaments · Transfer Market | Turnirlar, transferlar | `UI/ProgressScreens.cs` · `UI/ClubScreens.cs` |
+| 04 — Live Match HUD | Match HUD | `UI/MatchScreen.cs` |
+| 06 — Store | Do'kon | `UI/ClubScreens.cs` |
+| 07 — Achievements | Yutuqlar | `UI/ProgressScreens.cs` |
+| 08 — Player Career | Karyera | `UI/ProgressScreens.cs` |
+| 09 — Training Center | Mashg'ulot | `UI/ProgressScreens.cs` |
+| 10 — Game Settings | Sozlamalar | `UI/ProgressScreens.cs` |
+| 11 — Tactics Board | Taktika | `UI/ClubScreens.cs` |
+
+UI — **UI Toolkit**, 1920×1080 asosida masshtablanadi. Dizayn tokenlari
+[`Theme.uss`](Assets/FootballLegends/Resources/UI/Theme.uss) da:
+
+| Token | Rang | Qayerda |
+| :--- | :--- | :--- |
+| Fon | `#050B1A` | ekran foni |
+| Panel | `#0B1530` | kartalar va panellar |
+| Oltin | `#F5C518` | asosiy tugmalar, aksentlar |
+| Ko'k | `#2F80ED` | ikkinchi darajali tugmalar |
+| Yashil | `#27C281` | muvaffaqiyat, mashg'ulot |
+
+## 🎮 Boshqaruv
+
+| Harakat | ⌨️ Klaviatura | 🎮 Gamepad | 📱 Telefon |
+| :--- | :---: | :---: | :---: |
+| Yurish | <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> | chap stik | joystick |
+| Sprint | <kbd>Shift</kbd> | RT / RB | SPRINT |
+| Zarba *(ushlab turing)* / Tackle | <kbd>J</kbd> / <kbd>Space</kbd> | B | SHOOT / TACKLE |
+| Pas / almashtirish | <kbd>K</kbd> | A | PASS / SWITCH |
+| Uzun pas | <kbd>L</kbd> | X | LOB |
+| Skill | <kbd>I</kbd> | Y | SKILL |
+| Pauza | <kbd>Esc</kbd> | Start | ⏸ |
+
+Penaltida: nishonni sichqoncha yoki barmoq bilan oling, bosib turing (kuch), qo'yib yuboring.
+
+## 🚀 Ishga tushirish
+
+1. **Unity Hub** orqali **Unity 6.6** (`6000.6.x`) o'rnating. APK uchun **Android Build Support** modulini ham qo'shing.
+2. Unity Hub → **Add → Add project from disk** → shu papka.
+3. **Play** bosing.
+
+### Build
+
+| Platforma | Qanday |
+| :--- | :--- |
+| Windows | **Tools → Football Legends → Build Windows** → `Builds/Windows/FootballLegends.exe` |
+| Android | **Tools → Football Legends → Build Android APK** → `Builds/Android/FootballLegends.apk` |
+
+Tayyor build'ni avtomatik tekshirish — ekranlarni ochadi, skrinshot va xatolar logini yozadi, o'zi yopiladi:
 
 ```bash
-npm install      # birinchi marta
-npm run dev      # http://localhost:5173
+Builds/Windows/FootballLegends.exe -fl-smoketest Logs/smoketest
 ```
 
-VS Code'da: papkani oching → `Ctrl+Shift+B` (dev server) yoki `F5` (Chrome'da debug).
+## 🏗 Arxitektura
 
-| Buyruq | Vazifasi |
-| --- | --- |
-| `npm run dev` | Ishlab chiqish serveri (o'zgarishlar darhol ko'rinadi) |
-| `npm test` | Dvigatel va holat testlari (Vitest) |
-| `npm run typecheck` | TypeScript tekshiruvi |
-| `npm run build` | Tayyor saytni `dist/` ga yig'ish |
-| `npm run preview` | `dist/` ni lokal tekshirish |
-| `npm run deploy` | Saytni GitHub Pages'ga chiqarish |
-
-## Rejimlar
-
-- **11×11 match** — ikki taym, aut, burchak, darvozadan zarba, faul va penalti, assistlar, statistika.
-- **UCL final** — g'alaba kubok va qo'shimcha mukofot beradi.
-- **Penalti** — 10 zarba, kuch va aniqlik, ustun, aqlli darvozabon.
-- **Klub** — 3 ta sxema, tarkib almashtirish, upgrade, paketlar, transferlar, yutuqlar.
-
-## Boshqaruv
-
-| Harakat | Klaviatura | Gamepad | Sensor |
-| --- | --- | --- | --- |
-| Yurish | WASD / strelkalar | chap stik | joystick |
-| Sprint | Shift | RT / RB | SPRINT |
-| Zarba (ushlab turing) / Tackle | J yoki Space | B | SHOOT / TACKLE |
-| Pas / o'yinchi almashtirish | K | A | PASS / SWITCH |
-| Uzun pas | L | X | LOB |
-| Skill | I | Y | SKILL |
-| Almashtirish | Q | LB | — |
-| Pauza | Esc / P | Start | ⏸ |
-
-Penaltida: sichqoncha yoki barmoq bilan nishon oling, bosib turing va qo'yib yuboring
-(klaviaturada strelkalar + Space).
-
-## Arxitektura
-
-```
-src/
-├── core/      matematika, seed'li RNG, qat'iy qadamli o'yin sikli
-├── game/      sof dvigatel (DOM'siz, testlanadi)
-│   ├── match/    MatchEngine, AI, fizika, qoidalar
-│   └── penalty/  PenaltyEngine
-├── state/     yagona GameState, ma'lumotlar, sxemalar, localStorage
-├── render/    Three.js: stadion, o'yinchilar, darvoza, effektlar
-├── input/     klaviatura + gamepad + joystick
-├── audio/     WebAudio bilan sintez qilingan ovozlar
-├── ui/        router, ekranlar, komponentlar
-└── styles/    CSS
+```text
+Assets/FootballLegends/
+├── Scripts/Core/       sof C# o'yin yadrosi (UnityEngine'siz)
+│                       MatchEngine · MatchAi · BallPhysics · PenaltyEngine · GameState
+├── Scripts/Runtime/    Unity qatlami
+│   ├── App.cs            kirish nuqtasi, saqlov, sifat sozlamasi
+│   ├── View/             stadion, GPU instancing tomoshabinlar, futbolchi rigi, kamera
+│   ├── UI/               Figma ekranlari (UI Toolkit), router, HUD
+│   ├── Input/            klaviatura + gamepad + sensor
+│   └── Audio/            koddan sintez qilingan ovozlar
+├── Editor/             testlar, build va avtomatlashtirish menyusi
+├── Resources/          Theme.uss, rasmlar, shader material'lari
+└── Tests/EditMode/     NUnit testlari
 ```
 
-Bog'liqlik bir yo'nalishda: `ui → render/input/audio → game/state → core`.
-Dvigatel hodisa yuboradi (`engine.on(...)`), ovoz va effektlar shunga obuna bo'ladi.
-Fizika 1/120 s qadam bilan yuradi, shuning uchun o'yin tezligi FPS'ga bog'liq emas.
+| Qaror | Nega |
+| :--- | :--- |
+| `Core` — `noEngineReferences: true` | O'yin qoidalari Unity'siz kompilyatsiya qilinadi va testlanadi |
+| Qat'iy qadam (1/120 s) | O'yin tezligi FPS'ga bog'liq emas |
+| Seed'li tasodif | Testlarda o'yin aynan takrorlanadi |
+| Hodisalar (`MatchEngine.Event`) | Ovoz va effektlar dvigatelga aralashmaydi |
+| Shader material'lari `Resources`da | Build'da shaderlar tushib qolmaydi |
 
-## Saytga joylash (GitHub Pages)
+## 🧪 Testlar
 
-Jonli sayt: <https://oyatillosadullayev55-u.github.io/fodball-web/>
+- Unity'da: **Tools → Football Legends → Run EditMode Tests** yoki **Window → General → Test Runner**.
+- Unity'siz (.NET 8 SDK): `dotnet test Tools/CoreTests`
 
-```bash
-npm run deploy
-```
+## 📝 Eslatma
 
-Buyruq testlar va build'ni bajaradi, so'ng `dist/` ni `gh-pages` branch'iga yuklaydi.
-Sayt 1–2 daqiqada yangilanadi. Manba kodni alohida saqlang (`git commit`, `git push`).
+- Norasmiy loyiha: klub va futbolchi nomlari namuna sifatida ishlatilgan.
+- Do'konda haqiqiy to'lov yo'q — kunlik demo bonus bor.
+- Veb versiyasi: [oyatillosadullayev55-u/fodball](https://github.com/oyatillosadullayev55-u/fodball)
 
-### Ixtiyoriy: avtomatik joylash (GitHub Actions)
+<div align="center">
 
-Har push'da o'zi joylansin desangiz:
+**Muallif:** [Oyatillo Sadullayev](https://github.com/oyatillosadullayev55-u)
 
-1. `gh auth refresh -h github.com -s workflow`
-2. `deploy/github-actions.yml` ni `.github/workflows/deploy.yml` ga ko'chiring, commit va push qiling.
-3. **Settings → Pages → Source: GitHub Actions** ni tanlang.
-
-Boshqa statik hosting (Netlify, Vercel) uchun build buyrug'i `npm run build`, papka `dist`.
-Yo'llar nisbiy, router hash asosida — server sozlamasi kerak emas.
-
-## Eslatma
-
-- Progress faqat shu brauzerda saqlanadi, server yo'q.
-- Haqiqiy to'lov yo'q: do'konda kunlik demo bonus bor.
-- Klub va futbolchi nomlari hamda `public/assets` rasmlari asl loyihadan olingan. Saytni ommaga
-  chiqarishdan oldin ulardan foydalanish huquqini tekshiring.
+</div>

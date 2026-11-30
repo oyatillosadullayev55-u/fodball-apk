@@ -1,0 +1,16 @@
+{
+    "name": "FootballLegends.Runtime",
+    "rootNamespace": "FootballLegends",
+    "references": ["FootballLegends.Core", "Unity.InputSystem"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        { "name": "com.unity.inputsystem", "expression": "1.7.0", "define": "FL_INPUT_SYSTEM" }
+    ],
+    "noEngineReferences": false
+}
