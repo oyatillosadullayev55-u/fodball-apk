@@ -8,7 +8,7 @@ namespace FootballLegends.UI
 {
     public enum Route
     {
-        Home, MyTeam, Tactics, Tournaments, Transfers, Store, Achievements,
+        Splash, Home, MyTeam, Tactics, Tournaments, Transfers, Store, Achievements,
         Career, Training, Settings, Match, Final, Penalty, Champions,
     }
 
@@ -57,6 +57,7 @@ namespace FootballLegends.UI
 
         private static readonly Dictionary<Route, Func<GameScreen>> Factories = new Dictionary<Route, Func<GameScreen>>
         {
+            [Route.Splash] = () => new SplashScreen(),
             [Route.Home] = () => new HomeScreen(),
             [Route.MyTeam] = () => new MyTeamScreen(),
             [Route.Tactics] = () => new TacticsScreen(),
@@ -90,6 +91,9 @@ namespace FootballLegends.UI
             _layer.Clear();
             Current = route;
             var element = Div("screen");
+            // Kirish animatsiyasi: shaffoflik va siljish USS transition bilan.
+            element.AddToClassList("screen--enter");
+            element.schedule.Execute(() => element.RemoveFromClassList("screen--enter")).StartingIn(30);
             _layer.Add(element);
             _current = Factories[route]();
             _current.Attach(_app, element);

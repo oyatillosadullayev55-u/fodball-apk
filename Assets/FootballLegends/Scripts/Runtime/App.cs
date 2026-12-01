@@ -41,6 +41,12 @@ namespace FootballLegends
             UnityEngine.Screen.sleepTimeout = SleepTimeout.NeverSleep;
 
             State = new GameState(new PlayerPrefsStore(), new UnityJson());
+            // Telefonda birinchi ishga tushishda o'rta sifat: issiqlik va batareya uchun.
+            if (Application.isMobilePlatform && !PlayerPrefs.HasKey("fl-quality-init"))
+            {
+                PlayerPrefs.SetInt("fl-quality-init", 1);
+                State.UpdateSettings(x => x.quality = 1);
+            }
             ApplyQuality(State.Data.settings.quality);
 
             Sound = gameObject.AddComponent<SoundBank>();
@@ -50,7 +56,7 @@ namespace FootballLegends
 
             Document = CreateDocument();
             Router = new Router(this, Document.rootVisualElement);
-            Router.Show(Route.Home);
+            Router.Show(Route.Splash);
             SmokeTest.TryStart(this);
         }
 
@@ -96,7 +102,30 @@ namespace FootballLegends
 #endif
         }
 
-        private void Update() => Router?.Tick(Time.unscaledDeltaTime);
+        private Rect _safeArea;
+
+        private void Update()
+        {
+            ApplySafeArea();
+            Router?.Tick(Time.unscaledDeltaTime);
+        }
+
+        /// <summary>Telefondagi "chuqurcha" (notch) va yumaloq burchaklar ostiga UI tushmasin.</summary>
+        private void ApplySafeArea()
+        {
+            var safe = UnityEngine.Screen.safeArea;
+            if (safe == _safeArea || Document == null || Document.rootVisualElement.panel == null) return;
+            var root = Document.rootVisualElement;
+            var size = root.panel.visualTree.layout.size;
+            if (size.x <= 0) return;
+            _safeArea = safe;
+            var sx = size.x / UnityEngine.Screen.width;
+            var sy = size.y / UnityEngine.Screen.height;
+            root.style.paddingLeft = safe.xMin * sx;
+            root.style.paddingRight = (UnityEngine.Screen.width - safe.xMax) * sx;
+            root.style.paddingTop = (UnityEngine.Screen.height - safe.yMax) * sy;
+            root.style.paddingBottom = safe.yMin * sy;
+        }
 
         private void OnApplicationPause(bool paused)
         {
@@ -130,7 +159,7 @@ namespace FootballLegends
         public static Color Color(string hex, float alpha = 1f)
         {
             if (!ColorUtility.TryParseHtmlString(hex, out var c)) c = UnityEngine.Color.magenta;
-            c.a = alpha;
+            c.a *= alpha;
             return c;
         }
     }

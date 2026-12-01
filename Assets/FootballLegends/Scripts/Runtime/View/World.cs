@@ -39,7 +39,10 @@ namespace FootballLegends.View
         {
             if (_sun == null) return;
             _sun.shadows = level == 0 ? LightShadows.None : level == 1 ? LightShadows.Hard : LightShadows.Soft;
-            Crowd.Density = level == 0 ? 0.45f : 1f;
+            Crowd.Density = level == 0 ? 0.45f : level == 1 ? 0.75f : 1f;
+            // Soya faqat kamera atrofida: uzoq tribunalar soyasi sezilmaydi, lekin qimmat.
+            QualitySettings.shadowDistance = level >= 2 ? 85 : 60;
+            QualitySettings.shadowCascades = level >= 2 ? 2 : 1;
         }
 
         private void Build(int quality)
@@ -69,7 +72,7 @@ namespace FootballLegends.View
             camGo.AddComponent<AudioListener>();
             camGo.tag = "MainCamera";
             // Sahnada boshqa kamera bo'lsa (SampleScene), u bizniki bilan to'qnashmasin.
-            foreach (var other in FindObjectsByType<Camera>(FindObjectsSortMode.None))
+            foreach (var other in FindObjectsByType<Camera>())
             {
                 if (other == Camera) continue;
                 other.gameObject.SetActive(false);
@@ -80,6 +83,9 @@ namespace FootballLegends.View
             BuildStands();
             BuildFloodlights();
             BuildCornerFlags();
+            // Yuzlab statik bloklar (tribuna, projektor, bayroq) bir necha draw call'ga birlashtiriladi.
+            // Darvozalar keyin qo'shiladi: to'r mesh'i animatsiya qilinadi.
+            StaticBatchingUtility.Combine(Root.gameObject);
 
             Goals = new[] { Goal.Create(Root, 1), Goal.Create(Root, -1) };
             SetQuality(quality);

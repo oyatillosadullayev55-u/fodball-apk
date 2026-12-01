@@ -36,7 +36,7 @@
 | | |
 | :--- | :--- |
 | **Hajmi** | 18,5 MB |
-| **Talab** | Android 7.0+ (API 24), 64-bit (ARM64) telefon |
+| **Talab** | Android 8.0+ (API 26), 64-bit (ARM64) telefon |
 | **Ekran** | yotiq (landscape) |
 | **Internet** | kerak emas — progress telefonda saqlanadi |
 
@@ -70,9 +70,26 @@ APK'ni o'zingiz yig'ish: Unity'da **Tools → Football Legends → Build Android
 > APK Unity'ning debug kaliti bilan imzolangan — telefonga to'g'ridan-to'g'ri o'rnatish uchun.
 > Google Play'ga yuklash uchun o'z kalitingiz bilan **App Bundle (.aab)** yig'ish kerak.
 
+## 🆕 v1.1 — yangi
+
+- **UI to'liq koddan chizilgan:** 24 ta vektor ikonka (`Painter2D`), gradient fonlar, yorug'lik effektlari — bitta ham PNG ikonka yo'q.
+- **Splash ekran:** aylanuvchi to'p, logotip va yuklanish chizig'i.
+- **Silliq o'tishlar:** ekranlar paydo bo'lishida fade + slide animatsiyasi.
+- **Telefon "chuqurchasi" (notch):** UI xavfsiz hudud (*safe area*) ichida qoladi.
+- **Tezroq:** statik batching, GPU instancing, moslashuvchan soya va tomoshabinlar zichligi — match ~54 FPS, penalti ~60 FPS (o'rtacha noutbuk).
+- Ingichka, dizaynga mos scroll chiziqlari; telefonda birinchi ishga tushishda o'rta sifat.
+
 ## 📸 Skrinshotlar
 
 <table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/00-splash.jpg" alt="Splash"></td>
+    <td width="50%"><img src="docs/screenshots/07-team.jpg" alt="My Team"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Splash</b><br><sub>koddan chizilgan logotip va to'p</sub></td>
+    <td align="center"><b>My Team</b><br><sub>sxema, tarkib va zaxira</sub></td>
+  </tr>
   <tr>
     <td width="50%"><img src="docs/screenshots/01-home.jpg" alt="Bosh menyu"></td>
     <td width="50%"><img src="docs/screenshots/03-penalty.jpg" alt="Penalti"></td>

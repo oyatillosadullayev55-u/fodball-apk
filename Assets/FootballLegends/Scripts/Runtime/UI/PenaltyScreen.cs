@@ -58,7 +58,7 @@ namespace FootballLegends.UI
                 Div("banner").Kids(_banner),
                 _power,
                 Text("Aim with mouse or finger · hold to charge · release to shoot · keyboard: arrows + SPACE", "hint"),
-                Btn("‹", () => App.Router.Show(Route.Home), "btn--ghost", "pause-btn"));
+                IconBtn(IconKind.Back, () => App.Router.Show(Route.Home), "btn--ghost", "pause-btn"));
             hud.pickingMode = PickingMode.Position;
 
             hud.RegisterCallback<PointerDownEvent>(e =>

@@ -81,7 +81,7 @@ namespace FootballLegends.UI
             foreach (var e in new[] { _possessionLabel, _feed, _banner, _nameTag }) e.pickingMode = PickingMode.Ignore;
             hud.pickingMode = PickingMode.Ignore;
 
-            var pause = Btn("II", () => SetPaused(true), "btn--ghost", "pause-btn");
+            var pause = IconBtn(IconKind.Pause, () => SetPaused(true), "btn--ghost", "pause-btn");
             hud.Add(pause);
 
             if (Application.isMobilePlatform) BuildTouchControls(hud);

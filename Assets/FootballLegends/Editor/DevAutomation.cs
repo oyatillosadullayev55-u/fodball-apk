@@ -13,14 +13,14 @@ namespace FootballLegends.EditorTools
     /// Ishlab chiquvchi uchun avtomatlashtirish: <c>Temp/fl-command.txt</c> fayliga yozilgan
     /// buyruqni bajaradi va natijani <c>Logs/fl-automation.log</c> ga yozadi.
     /// Buyruqlar (har biri alohida qatorda):
-    ///   tests                — EditMode testlarini ishga tushiradi
-    ///   play                 — Play rejimini yoqadi
-    ///   route Match          — ekranni almashtiradi (Play paytida)
-    ///   wait 6               — soniya kutadi
-    ///   shot name            — Game oynasidan skrinshot (Logs/Screenshots/name.png)
-    ///   eval goal            — debug: foydalanuvchi jamoasi gol uradi
-    ///   stop                 — Play rejimidan chiqadi
-    /// Unity'ning o'z menyusi ham bor: Tools → Football Legends.
+    ///   tests                â€” EditMode testlarini ishga tushiradi
+    ///   play                 â€” Play rejimini yoqadi
+    ///   route Match          â€” ekranni almashtiradi (Play paytida)
+    ///   wait 6               â€” soniya kutadi
+    ///   shot name            â€” Game oynasidan skrinshot (Logs/Screenshots/name.png)
+    ///   eval goal            â€” debug: foydalanuvchi jamoasi gol uradi
+    ///   stop                 â€” Play rejimidan chiqadi
+    /// Unity'ning o'z menyusi ham bor: Tools â†’ Football Legends.
     /// </summary>
     [InitializeOnLoad]
     public static class DevAutomation
@@ -113,6 +113,10 @@ namespace FootballLegends.EditorTools
                     host.Path = path;
                     EditorApplication.QueuePlayerLoopUpdate();
                     _waitUntil = EditorApplication.timeSinceStartup + 1;
+                    break;
+                case "fps":
+                    new GameObject("FL Fps").AddComponent<FpsMeter>();
+                    _waitUntil = EditorApplication.timeSinceStartup + 4;
                     break;
                 case "eval":
                     Eval(arg);
@@ -253,14 +257,14 @@ namespace FootballLegends.EditorTools
         [MenuItem("Tools/Football Legends/Build Android APK")]
         private static void MenuAndroid() => BuildAndroid("Builds/Android/FootballLegends.apk");
 
-        /// <summary>Telefon uchun APK: yotiq ekran, ARM64 (IL2CPP), Android 7.0+.</summary>
+        /// <summary>Telefon uchun APK: yotiq ekran, ARM64 (IL2CPP), Android 8.0+.</summary>
         private static void BuildAndroid(string path)
         {
             ConfigureAndroidTools();
             PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android, "com.oyatillo.footballlegends");
-            PlayerSettings.bundleVersion = "1.0.0";
-            PlayerSettings.Android.bundleVersionCode = 1;
-            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel24;
+            PlayerSettings.bundleVersion = "1.1.0";
+            PlayerSettings.Android.bundleVersionCode = 2;
+            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
@@ -277,6 +281,16 @@ namespace FootballLegends.EditorTools
             PlayerSettings.SetIl2CppCodeGeneration(UnityEditor.Build.NamedBuildTarget.Android, UnityEditor.Build.Il2CppCodeGeneration.OptimizeSize);
             PlayerSettings.Android.minifyRelease = true;
             EditorUserBuildSettings.androidBuildSubtarget = MobileTextureSubtarget.ASTC;
+
+            // Plugins/Android/gradleTemplate.properties: Gradle 4 GB o'rniga 1,5 GB heap bilan ishlaydi
+            // (8 GB RAM'li kompyuterda ham build qulamasin).
+            var playerSettings = new SerializedObject(Unsupported.GetSerializedAssetInterfaceSingleton("PlayerSettings"));
+            var gradleTemplate = playerSettings.FindProperty("useCustomGradlePropertiesTemplate");
+            if (gradleTemplate != null) gradleTemplate.boolValue = true;
+            // Android "Both" rejimini qabul qilmaydi: faqat Input System (GameInput shu yo'lni ishlatadi).
+            var inputHandler = playerSettings.FindProperty("activeInputHandler");
+            if (inputHandler != null) inputHandler.intValue = 1;
+            playerSettings.ApplyModifiedPropertiesWithoutUndo();
             Build(path, BuildTarget.Android, BuildOptions.CompressWithLz4HC);
         }
 
@@ -325,6 +339,24 @@ namespace FootballLegends.EditorTools
                 {
                     if (m.type == LogType.Error || m.type == LogType.Exception) Log($"BUILD ERROR: {m.content}");
                 }
+            }
+        }
+
+        /// <summary>3 soniya davomida o'rtacha va eng past FPS'ni o'lchaydi.</summary>
+        private sealed class FpsMeter : MonoBehaviour
+        {
+            private float _time, _worst = 999;
+            private int _frames;
+
+            private void Update()
+            {
+                var dt = Time.unscaledDeltaTime;
+                if (_time > 0.5f) _worst = Mathf.Min(_worst, 1 / Mathf.Max(dt, 1e-4f));
+                _time += dt;
+                _frames++;
+                if (_time < 3.5f) return;
+                Log($"FPS avg={_frames / _time:0} min={_worst:0}");
+                Destroy(gameObject);
             }
         }
 

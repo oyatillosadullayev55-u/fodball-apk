@@ -47,6 +47,7 @@ namespace FootballLegends
             var router = App.Instance.Router;
             var steps = new (Route route, float wait, string shot)[]
             {
+                (Route.Splash, 0.6f, "00-splash"),
                 (Route.Home, 3, "01-home"),
                 (Route.Match, 8, "02-match"),
                 (Route.Penalty, 4, "03-penalty"),

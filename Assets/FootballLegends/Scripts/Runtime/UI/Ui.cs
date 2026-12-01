@@ -92,9 +92,28 @@ namespace FootballLegends.UI
             return bar.Kids(f);
         }
 
-        public static VisualElement Coins(long value) => Div("row").Kids(Div("coin"), Text(Conv.Thousands(value), "title"));
+        public static VisualElement Coins(long value) =>
+            Div("row").Kids(new Icon(IconKind.Coin, 20, Hex.Color("#F5C518")).Classes("gap-r-s"), Text(Conv.Thousands(value), "title"));
 
-        public static VisualElement Gems(long value) => Div("row").Kids(Div("gem"), Text(Conv.Thousands(value), "title"));
+        public static VisualElement Gems(long value) =>
+            Div("row").Kids(new Icon(IconKind.Gem, 20, Hex.Color("#4FA3FF")).Classes("gap-r-s"), Text(Conv.Thousands(value), "title"));
+
+        /// <summary>Ikonli tugma (matnsiz).</summary>
+        public static Button IconBtn(IconKind kind, Action onClick, params string[] classes)
+        {
+            var b = Btn("", onClick, classes);
+            b.AddToClassList("btn--icon");
+            b.Add(new Icon(kind, 26));
+            return b;
+        }
+
+        /// <summary>Rangli doira ichidagi ikon (menyu, kartalar).</summary>
+        public static VisualElement IconBadge(IconKind kind, string color, float size = 44)
+        {
+            var badge = Div("icon-badge").Width(size).Height(size);
+            badge.style.backgroundImage = new StyleBackground(Gfx.Linear(Hex.Color(color, 0.95f), Hex.Color(color, 0.45f), 45));
+            return badge.Kids(new Icon(kind, size * 0.55f, Color.white));
+        }
 
         public static VisualElement Avatar(string initials, string color, string cls = "player-card__avatar")
         {

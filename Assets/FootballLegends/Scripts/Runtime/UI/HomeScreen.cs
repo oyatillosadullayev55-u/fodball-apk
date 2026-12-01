@@ -15,7 +15,7 @@ namespace FootballLegends.UI
             var d = app.State.Data;
             return Div("topbar").Kids(
                 Div("logo").Kids(
-                    Div("row").Kids(Div("crown"), Text("FOOTBALL", "logo__top")),
+                    Div("row").Kids(new Icon(IconKind.Crown, 22, Hex.Color("#F5C518")).Classes("gap-r-s"), Text("FOOTBALL", "logo__top")),
                     Text("LEGENDS", "logo__bottom")),
                 Div("chip").Kids(
                     Text("OS", "avatar"),
@@ -28,9 +28,9 @@ namespace FootballLegends.UI
                 Div("spacer"),
                 Div("chip").Kids(Coins(d.coins)).OnClick(() => app.Router.Show(Route.Store)),
                 Div("chip").Kids(Gems(d.gems)).OnClick(() => app.Router.Show(Route.Store)),
-                Div("chip", "chip--icon").Kids(Text(app.State.ClaimableCount.ToString(), "title", "gold"))
+                Div("chip", "chip--icon").Kids(new Icon(IconKind.Bell, 24), app.State.ClaimableCount > 0 ? Text(app.State.ClaimableCount.ToString(), "notify-dot") : null)
                     .OnClick(() => app.Router.Show(Route.Achievements)),
-                Div("chip", "chip--icon").Kids(MenuIcon()).OnClick(() => app.Router.Show(Route.Settings)));
+                Div("chip", "chip--icon").Kids(new Icon(IconKind.Gear, 24)).OnClick(() => app.Router.Show(Route.Settings)));
         }
 
         /// <summary>Uch chiziqli menyu belgisi (shriftga bog'liq emas).</summary>
@@ -61,19 +61,19 @@ namespace FootballLegends.UI
             Root.Add(TopBar.Build(App));
 
             var menu = Div("frame", "col").Width(330).Classes("gap-r").Kids(Text("MAIN MENU", "label").Classes("gap-b"));
-            foreach (var (title, sub, route) in new[]
+            foreach (var (title, sub, route, icon, color) in new[]
                      {
-                         ("Career Mode", "Build your legacy", Route.Career),
-                         ("Tournaments", "Win prestigious cups", Route.Tournaments),
-                         ("Play Match", "Quick & online", Route.Match),
-                         ("Transfers", "Buy & sell players", Route.Transfers),
-                         ("My Club", "Manage your team", Route.MyTeam),
-                         ("Training", "Improve your squad", Route.Training),
-                         ("Settings", "Customize your game", Route.Settings),
+                         ("Career Mode", "Build your legacy", Route.Career, IconKind.Career, "#2F80ED"),
+                         ("Tournaments", "Win prestigious cups", Route.Tournaments, IconKind.Trophy, "#F5C518"),
+                         ("Play Match", "Quick & online", Route.Match, IconKind.Ball, "#27C281"),
+                         ("Transfers", "Buy & sell players", Route.Transfers, IconKind.Transfer, "#8B5CF6"),
+                         ("My Club", "Manage your team", Route.MyTeam, IconKind.Shield, "#FF4D5E"),
+                         ("Training", "Improve your squad", Route.Training, IconKind.Target, "#FF9F12"),
+                         ("Settings", "Customize your game", Route.Settings, IconKind.Gear, "#6B7A9E"),
                      })
             {
                 menu.Add(Div("menu-item").Kids(
-                    Div("diamond"),
+                    IconBadge(icon, color, 40).Classes("gap-r"),
                     Div("col").Kids(Text(title, "menu-item__title"), Text(sub, "menu-item__sub"))).OnClick(() => go(route)));
             }
 
@@ -81,7 +81,7 @@ namespace FootballLegends.UI
             hero.style.backgroundImage = new StyleBackground(Resources.Load<Texture2D>("Images/hero_player"));
             var squadValue = App.State.AllPlayers.Sum(p => GameState.SellPrice(p)) / 2;
             hero.Kids(
-                Div("hero__shade"),
+                Div("hero__shade").Gradient("#050B1AF2", "#050B1A00", 0),
                 Div("hero__content").Kids(
                     Text($"SEASON 2026/27 · {GameData.UserClub.Name.ToUpperInvariant()} · MANAGER CAREER", "badge", "badge--blue").Classes("gap-b"),
                     Text("BUILD YOUR", "title", "muted"),
@@ -90,7 +90,7 @@ namespace FootballLegends.UI
                     Text("Every match writes your story.", "h3"),
                     Text("Scout talent. Shape your squad. Own the biggest nights.", "body").Classes("gap-b"),
                     Div("row").Classes("gap-b").Kids(
-                        Btn("START CAREER  →", () => go(Route.Career)).Classes("gap-r"),
+                        Btn("START CAREER", () => go(Route.Career)).Classes("gap-r"),
                         Btn("VIEW CLUB", () => go(Route.MyTeam), "btn--blue")),
                     Div("row").Kids(
                         Stat(Math.Round(App.State.TeamPower).ToString("0"), "TEAM OVR", "gold"),
@@ -126,10 +126,10 @@ namespace FootballLegends.UI
             var tiles = Div("row").Height(130);
             tiles.style.alignItems = Align.Stretch;
             tiles.Kids(
-                Tile("PLAYER CAREER", "Grow into a legend", Route.Career),
-                Tile("TRANSFERS", "Buy & sell world-class talent", Route.Transfers),
-                Tile("TRAINING", "Improve every position", Route.Training),
-                Tile("ACHIEVEMENTS", $"{App.State.ClaimableCount} rewards to claim", Route.Achievements),
+                Tile("PLAYER CAREER", "Grow into a legend", Route.Career, IconKind.Career, "#2F80ED"),
+                Tile("TRANSFERS", "Buy & sell world-class talent", Route.Transfers, IconKind.Transfer, "#8B5CF6"),
+                Tile("TRAINING", "Improve every position", Route.Training, IconKind.Target, "#FF9F12"),
+                Tile("ACHIEVEMENTS", $"{App.State.ClaimableCount} rewards to claim", Route.Achievements, IconKind.Star, "#F5C518"),
                 Div("tile", "tile--last", "card--hi").Kids(
                     Text("THE ROAD TO", "label"),
                     Text("CHAMPIONS LEAGUE", "h3"),
@@ -141,8 +141,8 @@ namespace FootballLegends.UI
         private static VisualElement Stat(string value, string label, string color) =>
             Div("stat-box").Kids(Text(value, "h2", color ?? "title"), Text(label, "label"));
 
-        private VisualElement Tile(string title, string sub, Route route) =>
-            Div("tile").Kids(Div("diamond").Classes("gap-b"), Text(title, "title"), Text(sub, "small"))
+        private VisualElement Tile(string title, string sub, Route route, IconKind icon, string color) =>
+            Div("tile").Kids(IconBadge(icon, color, 40).Classes("gap-b-s"), Text(title, "title"), Text(sub, "small"))
                 .OnClick(() => App.Router.Show(route));
 
         private static VisualElement Row(string rank, string club, string played, string points, string extra)
@@ -170,9 +170,10 @@ namespace FootballLegends.UI
         {
             Root.Clear();
             var d = App.State.Data;
-            var back = new Button(() => App.Router.Show(Route.Home)) { text = "‹" };
+            var back = new Button(() => App.Router.Show(Route.Home));
             back.AddToClassList("back");
-            Root.Add(Div("page-header").Kids(
+            back.Add(new Icon(IconKind.Back, 26));
+            Root.Add(Div("page-header").Gradient("#13254D", "#0B1530", 0).Kids(
                 back,
                 Text(Title, "h2").Classes("gap-r"),
                 Text(Subtitle, "label", "gold").Classes("gap-r"),

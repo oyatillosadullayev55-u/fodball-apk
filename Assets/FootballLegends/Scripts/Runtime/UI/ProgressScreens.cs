@@ -45,8 +45,7 @@ namespace FootballLegends.UI
             for (var i = 0; i < list.Length; i++)
             {
                 var (name, sub, reward, color, open) = list[i];
-                var star = Div("diamond").Classes("gap-b");
-                star.style.borderTopColor = star.style.borderBottomColor = star.style.borderLeftColor = star.style.borderRightColor = Hex.Color(color);
+                var star = IconBadge(IconKind.Trophy, color, 44).Classes("gap-b");
                 cups.Add(Div("tile", i == list.Length - 1 ? "tile--last" : null).Kids(
                     star,
                     Text(name, "h3"),
@@ -110,7 +109,7 @@ namespace FootballLegends.UI
                 }, "btn--small", done && !claimed ? null : "btn--ghost");
                 claim.SetEnabled(done && !claimed);
                 milestones.Add(Div("list-item", done && !claimed ? "list-item--on" : null).Kids(
-                    Div("diamond"),
+                    new Icon(claimed ? IconKind.Check : done ? IconKind.Star : IconKind.Lock, 20, Hex.Color(done ? "#F5C518" : "#6B7A9E")).Classes("gap-r"),
                     Text(a.Title, "title").Grow(),
                     Text($"{progress} / {a.Target}", "small", done ? "green" : "muted").Classes("gap-r"),
                     claim));
@@ -120,8 +119,8 @@ namespace FootballLegends.UI
                 Text("SEASON REWARD", "label", "gold"),
                 Text("LEGEND CHEST", "h2").Classes("gap-b-s"),
                 Text("Unlock at 100% completion", "small").Classes("gap-b"),
-                Div("row").Classes("gap-b-s").Kids(Div("coin"), Text("+250,000 COINS", "title", "gold")),
-                Div("row").Classes("gap-b").Kids(Div("gem"), Text("+500 GEMS", "title", "blue")),
+                Div("row").Classes("gap-b-s").Kids(new Icon(IconKind.Coin, 20, Hex.Color("#F5C518")).Classes("gap-r-s"), Text("+250,000 COINS", "title", "gold")),
+                Div("row").Classes("gap-b").Kids(new Icon(IconKind.Gem, 20, Hex.Color("#4FA3FF")).Classes("gap-r-s"), Text("+500 GEMS", "title", "blue")),
                 Bar(s.LegacyPercent / 100.0, "bar__fill--gold").Classes("gap-b"),
                 Btn("VIEW REWARD TRACK", () => App.Router.Toast($"{s.LegacyPercent}% of the season completed"), "btn--blue"));
             row.Kids(daily, milestones, chest);
