@@ -80,9 +80,12 @@ namespace FootballLegends.Core
         public bool IsValid() =>
             version == CurrentVersion &&
             lineup != null && lineup.Count == 11 && lineup.All(p => p != null && !string.IsNullOrEmpty(p.id)) &&
-            reserves != null && table != null && table.Count > 0 &&
+            xpMax > 0 && xp >= 0 && xp < xpMax &&
+            reserves != null && reserves.All(p => p != null && !string.IsNullOrEmpty(p.id)) &&
+            signed != null && table != null && table.Count > 0 && table.All(row => row is object) &&
             formation != null && Formations.All.ContainsKey(formation) &&
-            coins >= 0 && gems >= 0 && settings != null && career != null && progress != null && claimed != null;
+            coins >= 0 && gems >= 0 && settings != null && career != null && progress != null &&
+            progress.All(entry => entry != null) && claimed != null;
     }
 
     /// <summary>Saqlash joyi (Unity'da PlayerPrefs, testlarda xotira).</summary>
@@ -90,6 +93,12 @@ namespace FootballLegends.Core
     {
         string Load();
         void Save(string json);
+    }
+
+    public interface IBackupStore : ISaveStore
+    {
+        string LoadBackup();
+        void SaveBackup(string json);
     }
 
     /// <summary>JSON (Unity'da JsonUtility).</summary>
@@ -127,6 +136,10 @@ namespace FootballLegends.Core
         private readonly IJson _json;
         private readonly Rng _rng;
 
+        private string _lastValid;
+        public bool RecoveredFromBackup { get; private set; }
+        public bool SaveFailed { get; private set; }
+
         public SaveData Data { get; private set; }
 
         public event Action Changed;
@@ -136,17 +149,25 @@ namespace FootballLegends.Core
             _store = store;
             _json = json;
             _rng = rng ?? Rngs.System();
-            Data = TryLoad() ?? SaveData.CreateDefault();
+            if (store != null) Data = TryLoad(store.Load);
+            if (Data == null && store is IBackupStore backup)
+            {
+                Data = TryLoad(backup.LoadBackup);
+                RecoveredFromBackup = Data != null;
+            }
+            Data ??= SaveData.CreateDefault();
         }
 
-        private SaveData TryLoad()
+        private SaveData TryLoad(Func<string> load)
         {
             try
             {
-                var raw = _store?.Load();
+                var raw = load();
                 if (string.IsNullOrEmpty(raw)) return null;
                 var data = _json.FromJson(raw);
-                return data != null && data.IsValid() ? data : null;
+                if (data == null || !data.IsValid()) return null;
+                _lastValid = raw;
+                return data;
             }
             catch (Exception)
             {
@@ -424,6 +445,7 @@ namespace FootballLegends.Core
         public void Reset()
         {
             Data = SaveData.CreateDefault();
+            _lastValid = null;
             Commit();
         }
 
@@ -450,13 +472,14 @@ namespace FootballLegends.Core
 
         private void GainXp(int amount)
         {
-            Data.xp += amount;
-            while (Data.xp >= Data.xpMax)
+            long pending = (long)Data.xp + amount;
+            while (pending >= Data.xpMax)
             {
-                Data.xp -= Data.xpMax;
+                pending -= Data.xpMax;
                 Data.level++;
-                Data.xpMax = (int)Math.Round(Data.xpMax * 1.25);
+                Data.xpMax = (int)Math.Min(int.MaxValue, Math.Max(Data.xpMax + 1.0, Math.Round(Data.xpMax * 1.25)));
             }
+            Data.xp = (int)pending;
             var level = Entry("level_25");
             level.value = Math.Max(level.value, Data.level);
         }
@@ -465,11 +488,20 @@ namespace FootballLegends.Core
         {
             try
             {
-                _store?.Save(_json.ToJson(Data));
+                SaveFailed = false;
+                if (_store != null)
+                {
+                    var raw = _json.ToJson(Data);
+                    if (string.IsNullOrEmpty(raw)) throw new InvalidOperationException("Empty save");
+                    // Never rotate unreadable on-disk data over the last known good copy.
+                    if (_store is IBackupStore backup) backup.SaveBackup(_lastValid ?? raw);
+                    _store.Save(raw);
+                    _lastValid = raw;
+                }
             }
             catch (Exception)
             {
-                // Saqlash ishlamasa ham o'yin davom etadi.
+                SaveFailed = true;
             }
             Changed?.Invoke();
         }

@@ -134,11 +134,14 @@ namespace FootballLegends
     }
 
     /// <summary>Saqlovni PlayerPrefs'da ushlaydi.</summary>
-    public sealed class PlayerPrefsStore : ISaveStore
+    public sealed class PlayerPrefsStore : IBackupStore
     {
         private const string Key = "football-legends.save";
 
+        private const string BackupKey = Key + ".backup";
         public string Load() => PlayerPrefs.GetString(Key, null);
+        public string LoadBackup() => PlayerPrefs.GetString(BackupKey, null);
+        public void SaveBackup(string json) => PlayerPrefs.SetString(BackupKey, json);
 
         public void Save(string json)
         {
