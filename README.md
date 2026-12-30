@@ -8,7 +8,7 @@
 ![C#](https://img.shields.io/badge/C%23-9.0-512BD4?style=flat-square&logo=csharp&logoColor=white)
 ![UI Toolkit](https://img.shields.io/badge/UI-Toolkit-2F80ED?style=flat-square)
 ![Platform](https://img.shields.io/badge/Android%20%7C%20Windows-F5C518?style=flat-square&labelColor=0B1530)
-![Tests](https://img.shields.io/badge/tests-29%20passed-27C281?style=flat-square)
+[![Core tests](https://github.com/oyatillosadullayev55-u/fodball-apk/actions/workflows/core-checks.yml/badge.svg)](https://github.com/oyatillosadullayev55-u/fodball-apk/actions/workflows/core-checks.yml)
 ![APK](https://img.shields.io/badge/APK-18.5%20MB-27C281?style=flat-square&logo=android&logoColor=white)
 
 <a href="https://github.com/oyatillosadullayev55-u/fodball-apk/releases/latest/download/FootballLegends.apk">
@@ -225,6 +225,10 @@ Assets/FootballLegends/
 | Hodisalar (`MatchEngine.Event`) | Ovoz va effektlar dvigatelga aralashmaydi |
 | Shader material'lari `Resources`da | Build'da shaderlar tushib qolmaydi |
 
+## Progressni tiklash
+
+Ilova avval asosiy saqlovni tekshiradi. JSON buzilgan yoki tarkib yaroqsiz bo‘lsa, oxirgi yaroqli zaxirani o‘qiydi. Ikkalasi ham qurilmaning PlayerPrefs xotirasida turadi. Ilova ma’lumotlari o‘chirilsa, zaxira ham o‘chadi. Reset ikkala nusxani ham boshlang‘ich holatga qaytaradi.
+
 ## 🧪 Testlar
 
 - Unity'da: **Tools → Football Legends → Run EditMode Tests** yoki **Window → General → Test Runner**.
@@ -234,7 +238,7 @@ Assets/FootballLegends/
 
 - Norasmiy loyiha: klub va futbolchi nomlari namuna sifatida ishlatilgan.
 - Do'konda haqiqiy to'lov yo'q — kunlik demo bonus bor.
-- Veb versiyasi: [oyatillosadullayev55-u/fodball](https://github.com/oyatillosadullayev55-u/fodball)
+
 
 <div align="center">
 
