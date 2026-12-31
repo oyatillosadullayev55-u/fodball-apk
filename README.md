@@ -183,7 +183,7 @@ Penaltida: nishonni sichqoncha yoki barmoq bilan oling, bosib turing (kuch), qo'
 
 ## 🚀 Ishga tushirish
 
-1. **Unity Hub** orqali **Unity 6.6** (`6000.6.x`) o'rnating. APK uchun **Android Build Support** modulini (OpenJDK, SDK & NDK bilan) ham qo'shing.
+1. **Unity Hub** orqali **Unity 6.6** ([loyiha versiyasi](ProjectSettings/ProjectVersion.txt) — `6000.6.11f1`) o'rnating. APK uchun **Android Build Support** modulini (OpenJDK, SDK & NDK bilan) ham qo'shing.
 2. Unity Hub → **Add → Add project from disk** → shu papka.
 3. **Play** bosing.
 
@@ -229,10 +229,25 @@ Assets/FootballLegends/
 
 Ilova avval asosiy saqlovni tekshiradi. JSON buzilgan yoki tarkib yaroqsiz bo‘lsa, oxirgi yaroqli zaxirani o‘qiydi. Ikkalasi ham qurilmaning PlayerPrefs xotirasida turadi. Ilova ma’lumotlari o‘chirilsa, zaxira ham o‘chadi. Reset ikkala nusxani ham boshlang‘ich holatga qaytaradi.
 
+### Saqlov bilan bog‘liq muammolarni tekshirish
+
+| Holat | Kutilgan natija |
+| --- | --- |
+| Asosiy saqlov yaroqli | O‘yin asosiy saqlovdan ochiladi. |
+| Asosiy saqlov buzilgan, zaxira yaroqli | Zaxira yuklanadi va `RecoveredFromBackup` qiymati `true` bo‘ladi. |
+| Ikkala nusxa ham yaroqsiz | O‘yin boshlang‘ich tarkib bilan ochiladi. |
+| Yozish paytida istisno chiqdi | `SaveFailed` belgisi yoqiladi. O‘yin davom etadi, lekin o‘zgarishlar saqlanmagan bo‘lishi mumkin. |
+
+[GameState](Assets/FootballLegends/Scripts/Core/GameState.cs) saqlov va tajriba ballarini boshqaradi. [PlayerPrefsStore](Assets/FootballLegends/Scripts/Runtime/App.cs) qurilmadagi asosiy va zaxira nusxalarni saqlaydi.
+
 ## 🧪 Testlar
 
 - Unity'da: **Tools → Football Legends → Run EditMode Tests** yoki **Window → General → Test Runner**.
 - Unity'siz (.NET 8 SDK): `dotnet test Tools/CoreTests`
+
+[GitHub Actions](.github/workflows/core-checks.yml) o‘yin yadrosi va EditMode testlarini .NET 8 orqali tekshiradi. [Saqlovni tiklash testlari](Assets/FootballLegends/Tests/EditMode/SaveRecoveryTests.cs) yaroqsiz JSON, yozish xatosi va Reset holatlarini tekshiradi.
+
+Android qurilmada tekshirish uchun o‘yinni oching, biror sozlamani o‘zgartiring, ilovani yoping va qayta oching. Sozlama saqlanganini tekshiring. Grafika, sensor boshqaruv va qurilmadagi saqlovni alohida sinang. **Reset** ikkala nusxani ham yangilagani uchun undan faqat sinov profilida foydalaning.
 
 ## 📝 Eslatma
 
